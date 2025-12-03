@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Qwitcher+Grypen:wght@300;400;500;700&display=swap');
 
+
 /**
  * Reset css.
  */
@@ -349,4 +350,43 @@ footer {
     padding: 20px;
     color: white;
     background-color: var(--headerColor);
+}
+/* Bouton Supprimer dans la gestion des commentaires */
+.detailComment .submit {
+    display: inline-block;
+    margin-top: 8px;   /* espace entre le texte du commentaire et le bouton */
+}
+/* Tableau de monitoring dans la partie admin */
+table.monitoring {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+table.monitoring th,
+table.monitoring td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--backgroundColor);
+    text-align: left;
+    vertical-align: top;
+}
+
+table.monitoring thead th {
+    background-color: var(--headerPaleColor);
+    color: var(--headerColor);
+}
+/* Colonne des actions dans le tableau admin */
+table.monitoring td.admin-actions a.submit {
+    display: block;          /* chaque lien sur sa propre ligne */
+    margin-bottom: 6px;      /* petit espace entre eux */
+    width: fit-content;      /* le bouton prend juste la place du texte */
+}
+/* Lignes alternées dans le tableau admin */
+table.monitoring tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+table.monitoring tbody tr:nth-child(even) {
+    background-color: #f7f5ee;
 }

@@ -10,7 +10,7 @@ class CommentManager extends AbstractEntityManager
      * @param int $idArticle : l'id de l'article.
      * @return array : un tableau d'objets Comment.
      */
-    public function getAllCommentsByArticleId(int $idArticle) : array
+    public function getAllCommentsByArticleId(int $idArticle): array
     {
         $sql = "SELECT * FROM comment WHERE id_article = :idArticle";
         $result = $this->db->query($sql, ['idArticle' => $idArticle]);
@@ -19,7 +19,29 @@ class CommentManager extends AbstractEntityManager
         while ($comment = $result->fetch()) {
             $comments[] = new Comment($comment);
         }
+
         return $comments;
+    }
+
+    /**
+     * Alias plus lisible pour récupérer les commentaires d'un article.
+     * Utilisé dans AdminController::manageComments().
+     */
+    public function getCommentsByArticleId(int $idArticle): array
+    {
+        return $this->getAllCommentsByArticleId($idArticle);
+    }
+
+    /**
+     * Retourne le nombre de commentaires pour un article.
+     */
+    public function getCommentsCountByArticleId(int $idArticle): int
+    {
+        // On récupère tous les commentaires de l'article
+        $comments = $this->getAllCommentsByArticleId($idArticle);
+
+        // On retourne le nombre de commentaires
+        return count($comments);
     }
 
     /**
@@ -27,14 +49,16 @@ class CommentManager extends AbstractEntityManager
      * @param int $id : l'id du commentaire.
      * @return Comment|null : un objet Comment ou null si le commentaire n'existe pas.
      */
-    public function getCommentById(int $id) : ?Comment
+    public function getCommentById(int $id): ?Comment
     {
         $sql = "SELECT * FROM comment WHERE id = :id";
         $result = $this->db->query($sql, ['id' => $id]);
         $comment = $result->fetch();
+
         if ($comment) {
             return new Comment($comment);
         }
+
         return null;
     }
 
@@ -43,27 +67,30 @@ class CommentManager extends AbstractEntityManager
      * @param Comment $comment : l'objet Comment à ajouter.
      * @return bool : true si l'ajout a réussi, false sinon.
      */
-    public function addComment(Comment $comment) : bool
+    public function addComment(Comment $comment): bool
     {
-        $sql = "INSERT INTO comment (pseudo, content, id_article, date_creation) VALUES (:pseudo, :content, :idArticle, NOW())";
+        $sql = "INSERT INTO comment (pseudo, content, id_article, date_creation) 
+                VALUES (:pseudo, :content, :idArticle, NOW())";
+
         $result = $this->db->query($sql, [
-            'pseudo' => $comment->getPseudo(),
-            'content' => $comment->getContent(),
+            'pseudo'    => $comment->getPseudo(),
+            'content'   => $comment->getContent(),
             'idArticle' => $comment->getIdArticle()
         ]);
+
         return $result->rowCount() > 0;
     }
 
     /**
-     * Supprime un commentaire.
-     * @param Comment $comment : l'objet Comment à supprimer.
+     * Supprime un commentaire par son id.
+     * @param int $idComment : l'id du commentaire à supprimer.
      * @return bool : true si la suppression a réussi, false sinon.
      */
-    public function deleteComment(Comment $comment) : bool
+    public function deleteComment(int $idComment): bool
     {
         $sql = "DELETE FROM comment WHERE id = :id";
-        $result = $this->db->query($sql, ['id' => $comment->getId()]);
+        $result = $this->db->query($sql, ['id' => $idComment]);
+
         return $result->rowCount() > 0;
     }
-
 }
