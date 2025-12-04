@@ -1,8 +1,11 @@
 <?php
 
 /**
- * Ce template affiche un article et ses commentaires
- * et permet de supprimer un commentaire.
+ * Vue de gestion des commentaires d'un article.
+ *
+ * Données fournies par AdminController::manageComments() :
+ *  - $article  : l'article sélectionné
+ *  - $comments : liste des commentaires liés à cet article
  */
 
 ?>
@@ -19,6 +22,7 @@
         <span class="info">
             Publié le <?= Utils::convertDateToFrenchFormat($article->getDateCreation()) ?>
         </span>
+
         <?php if ($article->getDateUpdate() != null) { ?>
             <span class="info">
                 Modifié le <?= Utils::convertDateToFrenchFormat($article->getDateUpdate()) ?>
@@ -40,6 +44,7 @@
             <?php foreach ($comments as $comment) { ?>
                 <li>
                     <div class="smiley">☻</div>
+
                     <div class="detailComment">
                         <h3 class="info">
                             Le <?= Utils::convertDateToFrenchFormat($comment->getDateCreation()) ?>,
